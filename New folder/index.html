@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bengkel Mobil 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <div id="bar">
+    <b>Bengkel Mobil 3D</b>
+    <button id="vFront">Tampak Depan</button>
+    <button id="vTop">Tampak Atas</button>
+    <button id="vFree">Tampak Bebas</button>
+    <button id="dayNight">Mode Malam</button>
+    <button id="toggle">Panel</button>
+  </div>
+
+  <aside id="panel">
+    <h3>Pilih Benda</h3>
+    <select id="pick"></select>
+    <div class="row">
+      <button data-mode="translate" class="on">Geser</button>
+      <button data-mode="rotate">Putar</button>
+      <button data-mode="scale">Skala</button>
+    </div>
+    <div class="grid">
+      <span>Posisi X</span><button data-t="px-">−</button><button data-t="px+">+</button>
+      <span>Posisi Y</span><button data-t="py-">−</button><button data-t="py+">+</button>
+      <span>Posisi Z</span><button data-t="pz-">−</button><button data-t="pz+">+</button>
+      <span>Rotasi</span><button data-t="ry-">⟲</button><button data-t="ry+">⟳</button>
+      <span>Ukuran</span><button data-t="s-">−</button><button data-t="s+">+</button>
+    </div>
+    <div class="row">
+      <button id="action">Aksi Benda</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <h3>Cahaya</h3>
+    <label>Intensitas <input id="intensity" type="range" min="0" max="2.5" step="0.05" value="1"></label>
+    <label>Warna <input id="color" type="color" value="#ffffff"></label>
+
+    <h3>Tampilan</h3>
+    <select id="shading">
+      <option value="smooth">Shading halus</option>
+      <option value="flat">Shading datar</option>
+      <option value="wire">Wireframe</option>
+    </select>
+  </aside>
+
+  <p id="hint">W A S D: jalan · Seret: putar kamera · Scroll: zoom · Klik benda: pilih · Klik ganda: aksi</p>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
